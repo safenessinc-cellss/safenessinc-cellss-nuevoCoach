@@ -1,6 +1,5 @@
 export interface CandidateInfo {
   name: string;
-  birthDate: string;
   email: string;
   phone?: string;
   location?: string;
@@ -57,8 +56,7 @@ export interface LearningActivity {
 }
 
 export const CANDIDATE_INFO: CandidateInfo = {
-  name: "Deuwy Robert Teran Medina",
-  birthDate: "7 August 1975",
+  name: "DEUWY Robert Terán Medina",
   email: "deuwyrobert@gmail.com",
   phone: "+55 (51) 98280-4970",
   location: "São Leopoldo, RS, Brasil (LATAM & Global)",
@@ -73,7 +71,7 @@ export const IMPACT_METRICS = [
   { value: "15%", label: "Aumento en capacidad de producción", detail: "Optimización de líneas VSM, Kaizen y redistribución" },
   { value: "25%", label: "Reducción en costos de inventario", detail: "Despliegue Just-in-Time (JIT) y flujo tenso" },
   { value: "20%", label: "Reducción en índice de rechazos", detail: "Metodología 8D, RNCs y control estadístico" },
-  { value: "$195k", label: "Ahorro estimado en proyectos TCC GM", detail: "Aplicación de herramientas de calidad en capacitores" }
+  { value: "USD 195k", label: "Ahorro estimado en proyectos TCC GM", detail: "Aplicación de herramientas de calidad en capacitores" }
 ];
 
 export const CAREER_EXPERIENCE: CareerRole[] = [
@@ -280,9 +278,15 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
 export const ACADEMIC_EDUCATION: EducationItem[] = [
   {
     period: "1995 - 1999",
-    title: "Engenharia de Produção e Qualidade",
+    title: "Ingeniería de Producción y Calidad",
     institution: "Universidad Simón Bolívar",
-    description: "Título universitario en ingeniería enfocado en investigación operativa, gestión de la calidad, optimización de sistemas productivos y costos."
+    description: "Formación universitaria concluida en Ingeniería de Producción, con enfoque en investigación operativa, gestión de la calidad, optimización de sistemas productivos y costos."
+  },
+  {
+    period: "Sin fecha documentada",
+    title: "Estudios en Economía (no concluidos)",
+    institution: "Institución no indicada",
+    description: "Estudios no concluidos; no se presenta como título universitario."
   },
   {
     period: "2000",
@@ -305,11 +309,11 @@ export const ACADEMIC_EDUCATION: EducationItem[] = [
 ];
 
 export const LANGUAGES_LIST = [
-  { name: "Español", level: "Proficiente / Nativo", written: "Escrito e Falado", percentage: 100 },
-  { name: "Portugués", level: "Proficiente", written: "Escrito e Falado", percentage: 100 },
-  { name: "Inglés", level: "Proficiente", written: "Escrito e Falado", percentage: 95 },
-  { name: "Italiano", level: "Proficiente", written: "Escrito e Falado", percentage: 90 },
-  { name: "Ruso", level: "Proficiente", written: "Escrito e Falado", percentage: 85 }
+  { name: "Español", level: "Avanzado", written: "Nivel declarado por el titular" },
+  { name: "Portugués", level: "Avanzado", written: "Nivel declarado por el titular" },
+  { name: "Inglés", level: "Nivel por confirmar", written: "No publicar un nivel hasta validarlo" },
+  { name: "Italiano", level: "Nivel por confirmar", written: "No publicar un nivel hasta validarlo" },
+  { name: "Ruso", level: "Nivel por confirmar", written: "No publicar un nivel hasta validarlo" }
 ];
 
 export const INDUSTRIAL_COURSES = [
@@ -447,7 +451,7 @@ export const OFFICIAL_CERTIFICATES: OfficialCertificate[] = [
     category: "project_agile",
     categoryLabel: "Gestión de Proyectos",
     description: "Acreditación en principios de gestión de proyectos, ciclo de vida del proyecto, elaboración de Project Charter, Work Breakdown Structure (WBS), planes de comunicación y gestión de riesgos.",
-    badgeType: "Credencial Digital (IPMA Recognized)",
+    badgeType: "Insignia digital",
     verificationUrl: "https://www.credly.com/users/deuwy-medina",
     featured: true
   },
