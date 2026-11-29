@@ -58,7 +58,7 @@ export interface LearningActivity {
 export const CANDIDATE_INFO: CandidateInfo = {
   name: "DEUWY Robert Terán Medina",
   email: "deuwyrobert@gmail.com",
-  phone: "+55 (51) 98280-4970",
+  phone: "+55 (51) 96280-4970",
   location: "São Leopoldo, RS, Brasil (LATAM & Global)",
   credlyProfile: "https://www.credly.com/users/deuwy-medina",
   credlyId: "198445cf-bf48-4c32-aaee-d0e81b149fd2",
@@ -76,7 +76,7 @@ export const IMPACT_METRICS = [
 
 export const CAREER_EXPERIENCE: CareerRole[] = [
   {
-    period: "Enero de 2024 – Actualidad",
+    period: "Desde enero de 2024",
     title: "Coordinador de Calidad y Procesos",
     company: "Rototech",
     location: "São Leopoldo, RS, Brasil",
@@ -96,7 +96,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "2021 – 2023",
+    period: "Fecha no legible en el original",
     title: "Analista y Gestor de Calidad",
     company: "Tapeçaria Palacio",
     location: "Canoas, RS, Brasil",
@@ -114,9 +114,9 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "2019 – 2021",
+    period: "Fecha no legible en el original",
     title: "Gerente de Calidad y Producción",
-    company: "D'classe Papeis",
+    company: "D'classe Papéis",
     location: "Portão, RS, Brasil",
     responsibilities: [
       "Gestión integral de producción y calidad liderando un equipo multidisciplinario de ingenieros, técnicos y supervisores.",
@@ -133,7 +133,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Septiembre de 2016 – 2019",
+    period: "Fecha no legible en el original",
     title: "Director de TI y Marketing",
     company: "Abraces.net",
     location: "Manaus, Brasil",
@@ -144,7 +144,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Enero de 2013 – Agosto de 2016",
+    period: "Desde enero de 2013",
     title: "Director de TI y Diseño",
     company: "Aproinca Group",
     location: "Barquisimeto, Venezuela",
@@ -155,7 +155,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Julio de 2001 – Diciembre de 2012",
+    period: "Desde julio de 2001",
     title: "Director de Calidad Comercial",
     company: "Aister SL",
     location: "España",
@@ -166,7 +166,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "1995 – 1999",
+    period: "Fecha no legible en el original",
     title: "Analista de Compras Senior & Gestión Comercial / Retail",
     company: "General Motors",
     location: "Brasil & LATAM",
@@ -180,7 +180,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "1992 – 1994",
+    period: "Fecha no legible en el original",
     title: "Auditor Interno de Calidad & Proyectos de Proceso (Estadía)",
     company: "General Motors",
     location: "Planta automotriz",
@@ -197,7 +197,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
   },
 
   {
-    period: "2016 – Actualidad",
+    period: "Desde 2016",
     title: "Desarrollador Web Full Stack",
     company: "SAFENESS.INC · Consultoría Independiente",
     location: "Brasil · LATAM · Global",
@@ -216,7 +216,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "2013 – Actualidad",
+    period: "Desde 2013",
     title: "Desarrollador de Aplicaciones Móviles (Android · iOS, proyectos personales)",
     company: "SAFENESS.INC",
     location: "Manaus · Brasil · LATAM",
@@ -235,7 +235,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "2005 – 2008",
+    period: "Lanzamiento documentado: 2005",
     title: "Desarrollador Pionero en Symbian OS (Aplicación “ME”)",
     company: "Independiente",
     location: "Madrid, España",
@@ -253,7 +253,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "1995 – Actualidad",
+    period: "Desde 1995",
     title: "Desarrollador de Software de Gestión Empresarial",
     company: "SAFENESS.INC · Consultoría Independiente",
     location: "Venezuela · Brasil · LATAM & Global",
@@ -290,19 +290,19 @@ export const ACADEMIC_EDUCATION: EducationItem[] = [
   },
   {
     period: "2000",
-    title: "Certificación en Lean Manufacturing",
+    title: "Formación en mejora continua y Lean Manufacturing",
     institution: "Instituto de Mejora Continua, Caracas, Venezuela",
-    description: "Especialización avanzada en VSM, flujo continuo, Kaizen, 5S y eliminación de desperdicios."
+    description: "Especialización avanzada en VSM, flujo continuo, Kaizen, 5S y principios de Six Sigma."
   },
   {
     period: "1999",
-    title: "Certificación Green Belt Six Sigma",
+    title: "Formación en DMAIC y control estadístico de procesos",
     institution: "Instituto de Ingeniería y Tecnología, Caracas, Venezuela",
     description: "Dominio de la metodología DMAIC, análisis estadístico de variabilidad y control estadístico de procesos (SPC)."
   },
   {
     period: "1992 - 1993",
-    title: "Técnico Superior en Control de Calidad",
+    title: "Formación técnica en control de calidad",
     institution: "Instituto Germán Celis Sauné",
     description: "Formación técnica especializada en metrología, normas ISO, muestreo y técnicas de inspección industrial."
   }
@@ -310,10 +310,7 @@ export const ACADEMIC_EDUCATION: EducationItem[] = [
 
 export const LANGUAGES_LIST = [
   { name: "Español", level: "Avanzado", written: "Nivel declarado por el titular" },
-  { name: "Portugués", level: "Avanzado", written: "Nivel declarado por el titular" },
-  { name: "Inglés", level: "Nivel por confirmar", written: "No publicar un nivel hasta validarlo" },
-  { name: "Italiano", level: "Nivel por confirmar", written: "No publicar un nivel hasta validarlo" },
-  { name: "Ruso", level: "Nivel por confirmar", written: "No publicar un nivel hasta validarlo" }
+  { name: "Portugués", level: "Avanzado", written: "Nivel declarado por el titular" }
 ];
 
 export const INDUSTRIAL_COURSES = [
