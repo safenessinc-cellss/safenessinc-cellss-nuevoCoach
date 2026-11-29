@@ -30,42 +30,29 @@ const allData = {
 
 const canonicalBadgeLabels = [
   'ISO Gestión de Calidad',
-  'Estructuras de Empresas',
+  'Gestión Empresarial',
   'Mapeo de Procesos',
-  'Análisis Crítico',
-  'Análisis de Gestión',
-  'Análisis de Riesgo',
-  'Análisis de Mercado',
-  'Emprendimiento & Startup',
-  'IBM 2025 Coach',
-  'Auditor Leader',
+  'Análisis de Causas',
+  'Indicadores de Gestión',
+  'Gestión de Riesgos',
+  'Gestión Comercial y Proveedores',
+  'Lean Manufacturing y Mejora Continua',
+  'Desarrollo Digital',
+  'Auditorías Internas y Acciones Correctivas',
 ];
 
 const badgeLabelsByLanguage: Record<string, string[]> = {
-  es: ['Gestión de la Calidad ISO', 'Estructuras Empresariales', 'Mapeo de Procesos', 'Análisis Crítico', 'Análisis de Gestión', 'Análisis de Riesgos', 'Análisis de Mercado', 'Emprendimiento y Startups', 'Coach IBM 2025', 'Auditor Líder'],
-  en: ['ISO Quality Management', 'Corporate Structures', 'Process Mapping', 'Critical Analysis', 'Management Analysis', 'Risk Analysis', 'Market Analysis', 'Entrepreneurship & Startups', 'IBM 2025 Coach', 'Lead Auditor'],
-  pt: ['Gestão da Qualidade ISO', 'Estruturas Empresariais', 'Mapeamento de Processos', 'Análise Crítica', 'Análise de Gestão', 'Análise de Riscos', 'Análise de Mercado', 'Empreendedorismo e Startups', 'Coach IBM 2025', 'Auditor Líder'],
-  it: ['Gestione della Qualità ISO', 'Strutture Aziendali', 'Mappatura dei Processi', 'Analisi Critica', 'Analisi Gestionale', 'Analisi dei Rischi', 'Analisi di Mercato', 'Imprenditorialità e Startup', 'Coach IBM 2025', 'Lead Auditor'],
+  es: ['Gestión de calidad ISO', 'Gestión empresarial', 'Mapeo de procesos', 'Análisis de causas', 'Indicadores de gestión', 'Gestión de riesgos', 'Gestión comercial y proveedores', 'Lean Manufacturing y mejora continua', 'Desarrollo digital y automatización', 'Auditorías internas y acciones correctivas'],
+  en: ['ISO quality management', 'Business management', 'Process mapping', 'Root-cause analysis', 'Performance indicators', 'Risk management', 'Commercial and supplier management', 'Lean Manufacturing and continuous improvement', 'Digital development and automation', 'Internal audits and corrective actions'],
+  pt: ['Gestão da qualidade ISO', 'Gestão empresarial', 'Mapeamento de processos', 'Análise de causas', 'Indicadores de gestão', 'Gestão de riscos', 'Gestão comercial e fornecedores', 'Lean Manufacturing e melhoria contínua', 'Desenvolvimento digital e automação', 'Auditorias internas e ações corretivas'],
+  it: ['Gestione della qualità ISO', 'Gestione aziendale', 'Mappatura dei processi', 'Analisi delle cause', 'Indicatori di gestione', 'Gestione dei rischi', 'Gestione commerciale e fornitori', 'Lean Manufacturing e miglioramento continuo', 'Sviluppo digitale e automazione', 'Audit interni e azioni correttive'],
 };
 
 const experienceMetricLabels: Record<string, string> = {
-  es: 'Años de experiencia',
-  en: 'Years of experience',
-  pt: 'Anos de experiência',
-  it: 'Anni di esperienza',
-};
-
-const skillRatingLabels: Record<string, Record<string, string>> = {
-  'ISO Gestión de Calidad': { es: '98% Calidad', en: '98% Quality', pt: '98% Qualidade', it: '98% Qualità' },
-  'Estructuras de Empresas': { es: '95% Estructura', en: '95% Structure', pt: '95% Estrutura', it: '95% Struttura' },
-  'Mapeo de Procesos': { es: '97% Diagramas BPMN', en: '97% BPMN diagrams', pt: '97% Diagramas BPMN', it: '97% Diagrammi BPMN' },
-  'Análisis Crítico': { es: '100% Diagnóstico', en: '100% Diagnostics', pt: '100% Diagnóstico', it: '100% Diagnostica' },
-  'Análisis de Gestión': { es: '94% Indicadores KPI', en: '94% KPI analytics', pt: '94% Indicadores KPI', it: '94% Analisi KPI' },
-  'Análisis de Riesgo': { es: '96% Mitigación', en: '96% Mitigation', pt: '96% Mitigação', it: '96% Mitigazione' },
-  'Análisis de Mercado': { es: '92% Retail', en: '92% Retail', pt: '92% Varejo', it: '92% Retail' },
-  'Emprendimiento & Startup': { es: '93% Crecimiento', en: '93% Growth', pt: '93% Crescimento', it: '93% Crescita' },
-  'IBM 2025 Coach': { es: '100% Coach IBM', en: '100% IBM Coach', pt: '100% Coach IBM', it: '100% Coach IBM' },
-  'Auditor Leader': { es: '99% Auditor Líder IRCA', en: '99% IRCA Lead Auditor', pt: '99% Auditor Líder IRCA', it: '99% Lead Auditor IRCA' },
+  es: 'Años de experiencia aproximados',
+  en: 'Approximate years of experience',
+  pt: 'Anos aproximados de experiência',
+  it: 'Anni approssimativi di esperienza',
 };
 
 const consoleHeadingLabels: Record<string, string> = {
@@ -119,120 +106,100 @@ const corporateBackgrounds = [
   'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=1920' // Business Planning
 ];
 
-const skillDetails: Record<string, { rating: string; info: Record<string, string>; systemLog: string }> = {
+const skillDetails: Record<string, { info: Record<string, string> }> = {
   "ISO Gestión de Calidad": {
-    rating: "98% Calidad",
     info: {
-      es: "Configuración, estructuración y auditoría líder de sistemas bajo el marco ISO 9001. Enfoque en control de desvíos, auditorías internas integrales y mejora continua de la cadena operacional.",
-      en: "Configuration, structuring, and leading system audits under ISO 9001. Focus on variance control, comprehensive internal audits, and continuous improvement.",
-      pt: "Configuração, estruturação e auditoria líder de sistemas sob o padrão ISO 9001. Foco no controle de desvios, auditorias internas completas e melhoria contínua.",
-      it: "Configurazione, strutturazione e conduzione di audit di sistema sotto lo standard ISO 9001. Focus sul controllo delle varianze, audit interni completi e miglioramento continuo."
-    },
-    systemLog: "SYS_ISO_ACTIVE // 0_NON_CONFORMITIES"
+      es: "Experiencia documentada en sistemas de gestión basados en ISO 9001, ISO 14001 e ISO 45001, auditorías internas y acciones correctivas.",
+      en: "Documented experience with ISO 9001, ISO 14001 and ISO 45001 management systems, internal audits and corrective actions.",
+      pt: "Experiência documentada em sistemas de gestão baseados nas normas ISO 9001, ISO 14001 e ISO 45001, auditorias internas e ações corretivas.",
+      it: "Esperienza documentata nei sistemi di gestione basati su ISO 9001, ISO 14001 e ISO 45001, audit interni e azioni correttive."
+    }
   },
-  "Estructuras de Empresas": {
-    rating: "95% Estructura",
+  "Gestión Empresarial": {
     info: {
-      es: "Reorganización de organigramas corporativos y jerarquías ágiles. Mapeo profundo de perfiles profesionales para maximizar el índice de rendimiento grupal.",
-      en: "Reorganization of corporate organigrams and agile hierarchies. In-depth profiling of professional roles to maximize group performance index.",
-      pt: "Reorganização de organogramas corporativos e hierarquias ágeis. Mapeamento profundo de perfis profissionais para maximizar o índice de desempenho do grupo.",
-      it: "Riorganizzazione degli organigrammi aziendali e delle gerarchie agili. Profilazione approfondita dei ruoli professionali per massimizzare l'indice del rendimento operativo."
-    },
-    systemLog: "ROLES_SYNCED // HR_INDEX: 1.0"
+      es: "Estructura organizativa, gestión de procesos, análisis de costes, proveedores, cadena de suministro e indicadores de desempeño.",
+      en: "Organizational structure, process management, cost analysis, suppliers, supply chain and performance indicators.",
+      pt: "Estrutura organizacional, gestão de processos, análise de custos, fornecedores, cadeia de suprimentos e indicadores de desempenho.",
+      it: "Struttura organizzativa, gestione dei processi, analisi dei costi, fornitori, catena di fornitura e indicatori di prestazione."
+    }
   },
   "Mapeo de Procesos": {
-    rating: "97% BPMN Diagram",
     info: {
-      es: "Levantamientos de flujos operativos As-Is y diseño de estados futuros To-Be. Metodología de modelado con estándar formal BPMN para documentar el ADN corporativo.",
-      en: "As-Is operational workflows gathering and design of future To-Be state. Modeling methodology with formal BPMN standard to document corporate DNA.",
-      pt: "Mapeamento de fluxos operacionais As-Is e design de estados futuros To-Be. Metodologia de modelagem com padrão formal BPMN para documentar o DNA corporativo.",
-      it: "Rilevamento dei flussi operativi As-Is e progettazione dello stato futuro To-Be. Metodologia di modellazione con standard BPMN formale per documentare il DNA aziendale."
-    },
-    systemLog: "MAPPING_OK // FLOW_STABLE"
+      es: "Mapeo y mejora de procesos con herramientas de análisis de flujo, Value Stream Mapping y documentación operativa.",
+      en: "Process mapping and improvement using flow analysis, Value Stream Mapping and operational documentation.",
+      pt: "Mapeamento e melhoria de processos com análise de fluxo, Value Stream Mapping e documentação operacional.",
+      it: "Mappatura e miglioramento dei processi con analisi dei flussi, Value Stream Mapping e documentazione operativa."
+    }
   },
-  "Análisis Crítico": {
-    rating: "100% Diagnóstico",
+  "Análisis de Causas": {
     info: {
-      es: "Diagnósticos rigurosos basados en datos reales. Capacidad de discernimiento estratégico bajo presión para identificar cuellos de botella con precisión quirúrgica.",
-      en: "Rigorous diagnostics based on real data. Strategic discernment capacity under pressure to identify bottleneck indicators with surgical precision.",
-      pt: "Diagnósticos rigorosos com base em dados reais. Capacidade de discernimento estratégico sob pressão para identificar gargalos operacionais com precisão cirúrgica.",
-      it: "Diagnostica rigorosa basata su dati reali. Capacità di discernimento strategico sotto pressione per identificare colli di bottiglia operativi con precisione chirurgica."
-    },
-    systemLog: "CRITICAL_PATH_LOADED // NO_LAG"
+      es: "Aplicación documentada de Ishikawa, 5 Porqués, 8D, FMEA, análisis de no conformidades y control estadístico de procesos.",
+      en: "Documented use of Ishikawa, 5 Whys, 8D, FMEA, nonconformity analysis and statistical process control.",
+      pt: "Aplicação documentada de Ishikawa, 5 Porquês, 8D, FMEA, análise de não conformidades e controle estatístico de processos.",
+      it: "Applicazione documentata di Ishikawa, 5 Perché, 8D, FMEA, analisi delle non conformità e controllo statistico dei processi."
+    }
   },
-  "Análisis de Gestión": {
-    rating: "94% KPI Analytics",
+  "Indicadores de Gestión": {
     info: {
-      es: "Construcción de cuadros de mando integrados con métricas de desempeño claves (KPIs) y alineación con objetivos estratégicos corporativos (OKRs).",
-      en: "Construction of dashboards integrated with key performance indicators (KPIs) and aligned with corporate strategic objectives (OKRs).",
-      pt: "Construção de painéis integrados com indicadores de desempenho (KPIs) e alinhados com objetivos estratégicos corporativos (OKRs).",
-      it: "Costruzione di quadri di comando integrati con indicatori chiave di prestazione (KPI) e allineati con gli obiettivi strategici aziendali (OKR)."
-    },
-    systemLog: "DASHBOARD_LIVE // SYNC_99_8"
+      es: "Seguimiento de KPI, análisis de tendencias operativas y elaboración de reportes y tableros de gestión.",
+      en: "KPI monitoring, operational trend analysis and preparation of management reports and dashboards.",
+      pt: "Acompanhamento de KPI, análise de tendências operacionais e elaboração de relatórios e painéis de gestão.",
+      it: "Monitoraggio dei KPI, analisi delle tendenze operative e preparazione di report e dashboard gestionali."
+    }
   },
-  "Análisis de Riesgo": {
-    rating: "96% Mitigación",
+  "Gestión de Riesgos": {
     info: {
-      es: "Análisis proactivo de vulnerabilidades mediante matrices de riesgo AMFE. Cumplimiento robusto con la sección 6.1 (Acciones para abordar riesgos y oportunidades).",
-      en: "Proactive vulnerability analysis through FMEA risk matrices. Robust compliance with section 6.1 (Actions to address risks and opportunities).",
-      pt: "Análise proativa de vulnerabilidades por meio de matrizes de risco FMEA. Conformidade robusta com a cláusula 6.1 (Ações para abordar riscos e oportunidades).",
-      it: "Analisi proattiva delle vulnerabilità tramite matrici di rischio FMEA. Robustezza conforme alla sezione 6.1 (Azioni per affrontare rischi e opportunità)."
-    },
-    systemLog: "MITIGATION_STATE_OK // SAFETY_MAX"
+      es: "Identificación de riesgos, análisis de desviaciones, tratamiento de no conformidades y seguimiento de acciones correctivas.",
+      en: "Risk identification, deviation analysis, nonconformity treatment and corrective-action follow-up.",
+      pt: "Identificação de riscos, análise de desvios, tratamento de não conformidades e acompanhamento de ações corretivas.",
+      it: "Identificazione dei rischi, analisi delle deviazioni, gestione delle non conformità e monitoraggio delle azioni correttive."
+    }
   },
-  "Análisis de Mercado": {
-    rating: "92% Retail SR",
+  "Gestión Comercial y Proveedores": {
     info: {
-      es: "Estudio profundo de tendencias de consumo masivo, modelos de comercialización en retail internacional, comportamiento de competidores y elasticidad comercial.",
-      en: "In-depth study of mass consumer trends, international retail commercialization models, competitor behavior, and pricing elasticity.",
-      pt: "Estudo aprofundado das tendências de consumo de massa, modelos de comercialização no varejo internacional, comportamento dos concorrentes e elasticidade.",
-      it: "Studio approfondito delle tendenze dei consumi di massa, modelli di commercializzazione nel retail internazionale, comportamento dei concorrenti ed elasticità dei prezzi."
-    },
-    systemLog: "RETAIL_INDEX_LOADED // SR_EXEC"
+      es: "Experiencia en compras, evaluación y homologación de proveedores, negociación y abastecimiento Just-in-Time.",
+      en: "Experience in purchasing, supplier assessment and approval, negotiation and Just-in-Time supply.",
+      pt: "Experiência em compras, avaliação e homologação de fornecedores, negociação e abastecimento Just-in-Time.",
+      it: "Esperienza in acquisti, valutazione e qualifica dei fornitori, negoziazione e approvvigionamento Just-in-Time."
+    }
   },
-  "Emprendimiento & Startup": {
-    rating: "93% Growth",
+  "Lean Manufacturing y Mejora Continua": {
     info: {
-      es: "Formación financiera y de negocio para la escala rápida de nuevas startups o spin-offs corporativas. Enfoque metodológico Lean Startup y rentabilidad directa.",
-      en: "Financial and business training for rapid scaling of startups or corporate spin-offs. Lean Startup methodological approach and direct profitability.",
-      pt: "Treinamento financeiro e de negócios para escala rápida de startups ou spin-offs corporativas. Abordagem metodológica Lean Startup e lucratividade direta.",
-      it: "Formazione finanziaria e aziendale per la scalata rapida di startup o spin-off aziendali. Approccio metodologico Lean Startup e redditività diretta."
-    },
-    systemLog: "STARTUP_OK // SCALE_READY"
+      es: "Aplicación de Lean Manufacturing, Kaizen, 5S, Six Sigma, Value Stream Mapping y Just-in-Time en entornos operativos.",
+      en: "Application of Lean Manufacturing, Kaizen, 5S, Six Sigma, Value Stream Mapping and Just-in-Time in operational environments.",
+      pt: "Aplicação de Lean Manufacturing, Kaizen, 5S, Six Sigma, Value Stream Mapping e Just-in-Time em ambientes operacionais.",
+      it: "Applicazione di Lean Manufacturing, Kaizen, 5S, Six Sigma, Value Stream Mapping e Just-in-Time in contesti operativi."
+    }
   },
-  "IBM 2025 Coach": {
-    rating: "100% Coach IBM",
+  "Desarrollo Digital": {
     info: {
-      es: "Metodología avanzada de potenciamiento humano, coaching ejecutivo directo e inteligencia emocional organizacional certificada por el programa líder con IBM.",
-      en: "Advanced methodology for human empowerment, direct executive coaching, and organizational emotional intelligence certified by the leading program with IBM.",
-      pt: "Metodologia avançada para o empoderamento humano, coaching executivo direto e inteligência emocional organizacional certificada pelo programa líder com a IBM.",
-      it: "Metodologia avanzata per il potenziamento umano, coaching esecutivo diretto e intelligenza emotiva aziendale certificata dal programma leader con IBM."
-    },
-    systemLog: "COACHING_ENGINE_ONLINE // LIFE_SYNC"
+      es: "Desarrollo de aplicaciones web y móviles, sistemas de gestión y automatización con tecnologías documentadas en el currículo.",
+      en: "Development of web and mobile applications, management systems and automation using technologies listed in the CV.",
+      pt: "Desenvolvimento de aplicações web e móveis, sistemas de gestão e automação com tecnologias documentadas no currículo.",
+      it: "Sviluppo di applicazioni web e mobili, sistemi gestionali e automazione con tecnologie documentate nel CV."
+    }
   },
-  "Auditor Leader": {
-    rating: "99% IRCA Leader",
+  "Auditorías Internas y Acciones Correctivas": {
     info: {
-      es: "Registro y facultad internacional acreditada IRCA para la dirección de auditorías multicriterio de tercera parte en corporaciones globales.",
-      en: "IRCA international registration and authority to direct multi-criteria third-party audits in global corporations.",
-      pt: "Registro internacional IRCA e autoridade para dirigir auditorias multicritério de terceira parte em corporações globais.",
-      it: "Registrazione internazionale IRCA e autorità per dirigere audit di terza parte multi-criterio in società globali."
-    },
-    systemLog: "IRCA_VERIFIED // LEAD_TOKEN: SUCCESS"
+      es: "Participación en auditorías internas y externas, preparación de documentación, análisis de hallazgos y seguimiento de acciones correctivas.",
+      en: "Participation in internal and external audits, documentation preparation, findings analysis and corrective-action follow-up.",
+      pt: "Participação em auditorias internas e externas, preparação de documentação, análise de constatações e acompanhamento de ações corretivas.",
+      it: "Partecipazione ad audit interni ed esterni, preparazione della documentazione, analisi dei rilievi e monitoraggio delle azioni correttive."
+    }
   }
 };
 
 const badgeToTabMap: Record<string, string> = {
   "ISO Gestión de Calidad": "gestionycalidad",
-  "Estructuras de Empresas": "estructuras",
+  "Gestión Empresarial": "estructuras",
   "Mapeo de Procesos": "mapeo",
-  "Análisis Crítico": "auditorias",
-  "Análisis de Gestión": "direccion",
-  "Análisis de Riesgo": "problemas",
-  "Análisis de Mercado": "costos",
-  "Emprendimiento & Startup": "dashboard",
-  "IBM 2025 Coach": "liderazgo",
-  "Auditor Leader": "auditorias"
+  "Análisis de Causas": "auditorias",
+  "Indicadores de Gestión": "direccion",
+  "Gestión de Riesgos": "problemas",
+  "Gestión Comercial y Proveedores": "costos",
+  "Lean Manufacturing y Mejora Continua": "gestionycalidad",
+  "Desarrollo Digital": "dashboard",
+  "Auditorías Internas y Acciones Correctivas": "auditorias"
 };
 
 const clientPhotos: Record<string, string> = {

@@ -15,76 +15,76 @@
   },
   "about": {
     "badge": "Professional Profile",
-    "title": "Over 30 Years of Excellence",
-    "description": "ISO Management Systems Specialist with over 30 years of experience in auditing and strategic consulting. IBM 2025 Certified Lead Auditor and Business Coach, complementing technical expertise with studies in Psychopedagogy, Workplace Wellbeing, and Organizational Emotional Intelligence.",
+    "title": "Experience in quality, processes and technology",
+    "description": "Production Engineering professional with approximately 30 years of international experience in industrial and service environments. Background across quality, production, purchasing, commercial management, audits and digital-solution development. Documented experience includes General Motors, Aister SL, Aproinca Group, Rototech and other organizations.",
     "badges": [
       {
-        "label": "ISO Quality Management",
+        "label": "ISO quality management",
         "icon": "ShieldCheck"
       },
       {
-        "label": "Corporate Structures",
+        "label": "Business management",
         "icon": "Network"
       },
       {
-        "label": "Process Mapping",
+        "label": "Process mapping",
         "icon": "Workflow"
       },
       {
-        "label": "Critical Analysis",
+        "label": "Root-cause analysis",
         "icon": "Brain"
       },
       {
-        "label": "Management Analysis",
+        "label": "Performance indicators",
         "icon": "BarChart3"
       },
       {
-        "label": "Risk Analysis",
+        "label": "Risk management",
         "icon": "ShieldAlert"
       },
       {
-        "label": "Market Analysis",
+        "label": "Commercial and supplier management",
         "icon": "LineChart"
       },
       {
-        "label": "Entrepreneurship & Startup",
+        "label": "Lean Manufacturing and continuous improvement",
         "icon": "Rocket"
       },
       {
-        "label": "IBM 2025 Coach",
+        "label": "Digital development and automation",
         "icon": "Award"
       },
       {
-        "label": "Auditor Leader",
+        "label": "Internal audits and corrective actions",
         "icon": "ClipboardCheck"
       }
     ],
     "career": [
       {
-        "area": "Audit & Quality",
-        "description": "Quality and Process Coordinator at Rototech, leading continuous improvement implementation with Lean Manufacturing and Six Sigma.",
+        "area": "Quality and management systems",
+        "description": "Quality and Process Coordinator at Rototech, with experience in audits, nonconformity control and continuous improvement.",
         "roles": [
-          "IRCA Lead Auditor",
-          "Quality Coordinator",
-          "Process Manager"
+          "Quality and Process Coordinator",
+          "Internal audits",
+          "Corrective actions"
         ]
       },
       {
-        "area": "Strategic Management",
-        "description": "Quality and Production Manager at D'classe Papeis, implementing automated control systems and Lean methodologies.",
+        "area": "Production and operational performance",
+        "description": "Quality and Production Manager at D'Classe Papéis, including automated quality control and Lean practices.",
         "roles": [
-          "Quality Manager",
-          "Production Manager",
-          "Team Leader"
+          "Quality and Production Manager",
+          "Lean Manufacturing",
+          "Quality control"
         ]
       },
       {
-        "area": "Supply Chain",
-        "description": "Senior Purchasing Analyst at General Motors, managing critical input procurement and supplier development.",
+        "area": "Purchasing and supply chain",
+        "description": "Senior Purchasing Analyst at General Motors, managing critical inputs, suppliers and JIT supply.",
         "roles": [
-          "Purchasing Analyst",
-          "Supplier Management",
-          "Strategic Negotiation"
+          "Senior Purchasing Analyst",
+          "Supplier management",
+          "Strategic negotiation"
         ]
       }
     ]
@@ -358,13 +358,13 @@
     }
   },
   "profile": {
-    "name": "Robert Terán",
-    "coachTitle": "Engineer, Economist & Integrated Management Systems Specialist",
-    "bio": "ISO Management Systems Specialist with over 30 years of experience in auditing and strategic consulting. Lead Auditor certified by IBM 2025 and Executive Coach, complementing his technical profile with studies in Psychopedagogy, Occupational Well-being, and Organizational Emotional Intelligence.",
-    "quote": "I integrate the technical precision of engineering with strategic economic analysis and integrated management systems. We optimize processes, bring teams together, and streamline critical decisions for your profitability.",
-    "experienceYears": "30",
+    "name": "DEUWY Robert Terán Medina",
+    "coachTitle": "Production Engineer | Management Systems, Quality & Continuous Improvement",
+    "bio": "Production Engineering professional with approximately 30 years of international experience in industrial and service environments. Background across quality, production, purchasing, commercial management, audits and digital-solution development. Documented experience includes General Motors, Aister SL, Aproinca Group, Rototech and other organizations.",
+    "quote": "I integrate quality management, continuous improvement and digital solutions to strengthen operations and support evidence-based decisions.",
+    "experienceYears": "≈30",
     "linkedin": "https://www.linkedin.com/in/robertteran/",
-    "email": "robert@coach-iso.eu"
+    "email": "deuwyrobert@gmail.com"
   },
   "expertise": {
     "areas": [

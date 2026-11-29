@@ -19,23 +19,31 @@ const removeUnwantedProfileLabel = (value: unknown): string =>
     .replace(/\s{2,}/g, ' ')
     .trim();
 
-const sanitizeProfile = (profile: ProfileSettings): ProfileSettings => ({
-  ...profile,
-  title: removeUnwantedProfileLabel(profile.title),
-  coachTitle: removeUnwantedProfileLabel(profile.coachTitle),
-  bio: removeUnwantedProfileLabel(profile.bio),
-  quote: removeUnwantedProfileLabel(profile.quote),
-});
-
 const DEFAULT_PROFILE: ProfileSettings = {
-  name: "Robert Terán",
-  title: "Ingeniero, Economista y Especialista en Sistemas de Gestión Integral",
-  coachTitle: "Optimización de Procesos",
-  photoUrl: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=256&h=256",
-  bio: "Ingeniero y Economista con más de 30 años de experiencia como Especialista en Sistemas de Gestión Integral, Auditoría y Optimización de Procesos. Su enfoque integra los sistemas de gestión integral corporativa con el análisis estratégico financiero y del capital humano, orientando sus metodologías a resultados de alto impacto y de excelencia operativa.",
-  quote: "Optimización y estructuración de procesos. Sincronización del equipo humano con el rendimiento económico.",
+  name: "DEUWY Robert Terán Medina",
+  title: "Ingeniero de Producción | Sistemas de Gestión y Mejora Continua",
+  coachTitle: "Calidad, procesos y transformación digital",
+  photoUrl: "",
+  bio: "Profesional de Ingeniería de Producción con aproximadamente 30 años de experiencia internacional en entornos industriales y de servicios. Trayectoria en calidad, producción, compras, gestión comercial, auditorías y desarrollo de soluciones digitales. Experiencia documentada en General Motors, Aister SL, Aproinca Group, Rototech y otras organizaciones. Enfoque en sistemas de gestión ISO, Lean Manufacturing, Kaizen, Value Stream Mapping, Six Sigma, 8D y Just-in-Time.",
+  quote: "Integro gestión de calidad, mejora continua y soluciones digitales para fortalecer operaciones y apoyar decisiones basadas en evidencia.",
   experienceYears: 30,
-  logoUrl: "https://images.unsplash.com/photo-1614607242094-b1b22e11a141?auto=format&fit=crop&q=80&w=256&h=256"
+  logoUrl: ""
+};
+
+const sanitizeProfile = (profile: ProfileSettings): ProfileSettings => {
+  const merged = { ...DEFAULT_PROFILE, ...profile };
+  const profileText = [merged.title, merged.coachTitle, merged.bio, merged.quote].join(" ");
+  const containsUnverifiedClaims = /economista|economist|economics|economia|ibm\s*2025|irca|psicopedagog|psychopedagog|bem-estar laboral|organizational emotional intelligence|inteligencia emocional organizacional/i.test(profileText);
+  const usesStockPortrait = /images\.unsplash\.com\/photo-1560250097-0b93528c311a/i.test(merged.photoUrl);
+  return {
+    ...merged,
+    name: "DEUWY Robert Terán Medina",
+    title: containsUnverifiedClaims ? DEFAULT_PROFILE.title : removeUnwantedProfileLabel(merged.title),
+    coachTitle: containsUnverifiedClaims ? DEFAULT_PROFILE.coachTitle : removeUnwantedProfileLabel(merged.coachTitle),
+    bio: containsUnverifiedClaims ? DEFAULT_PROFILE.bio : removeUnwantedProfileLabel(merged.bio),
+    quote: containsUnverifiedClaims ? DEFAULT_PROFILE.quote : removeUnwantedProfileLabel(merged.quote),
+    photoUrl: usesStockPortrait ? "" : merged.photoUrl
+  };
 };
 
 export function useProfileSettings() {
