@@ -33,8 +33,8 @@ const DEFAULT_PROFILE: ProfileSettings = {
 const sanitizeProfile = (profile: ProfileSettings): ProfileSettings => {
   const merged = { ...DEFAULT_PROFILE, ...profile };
   const profileText = [merged.title, merged.coachTitle, merged.bio, merged.quote].join(" ");
-  const containsUnverifiedClaims = /economista|economist|economics|ibm\\s*2025|irca|psicopedagog|psychopedagog|bem-estar laboral|organizational emotional intelligence|inteligencia emocional organizacional/i.test(profileText);
-  const usesStockPortrait = /images\\.unsplash\\.com\\/photo-1560250097-0b93528c311a/i.test(merged.photoUrl);
+  const containsUnverifiedClaims = /economista|economist|economics|economia|ibm\s*2025|irca|psicopedagog|psychopedagog|bem-estar laboral|organizational emotional intelligence|inteligencia emocional organizacional/i.test(profileText);
+  const usesStockPortrait = /images\.unsplash\.com\/photo-1560250097-0b93528c311a/i.test(merged.photoUrl);
   return {
     ...merged,
     name: "DEUWY Robert Terán Medina",
