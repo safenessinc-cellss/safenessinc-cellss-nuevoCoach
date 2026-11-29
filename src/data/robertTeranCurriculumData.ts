@@ -58,7 +58,7 @@ export interface LearningActivity {
 export const CANDIDATE_INFO: CandidateInfo = {
   name: "DEUWY Robert Terán Medina",
   email: "deuwyrobert@gmail.com",
-  phone: "+55 (51) 96280-4970",
+  phone: "+55 (51) 98280-4970",
   location: "São Leopoldo, RS, Brasil (LATAM & Global)",
   credlyProfile: "https://www.credly.com/users/deuwy-medina",
   credlyId: "198445cf-bf48-4c32-aaee-d0e81b149fd2",
@@ -76,7 +76,7 @@ export const IMPACT_METRICS = [
 
 export const CAREER_EXPERIENCE: CareerRole[] = [
   {
-    period: "Desde enero de 2024",
+    period: "Enero de 2024",
     title: "Coordinador de Calidad y Procesos",
     company: "Rototech",
     location: "São Leopoldo, RS, Brasil",
@@ -96,7 +96,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Fecha no legible en el original",
+    period: "",
     title: "Analista y Gestor de Calidad",
     company: "Tapeçaria Palacio",
     location: "Canoas, RS, Brasil",
@@ -144,7 +144,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Desde enero de 2013",
+    period: "Inicio documentado: enero de 2013",
     title: "Director de TI y Diseño",
     company: "Aproinca Group",
     location: "Barquisimeto, Venezuela",
@@ -155,7 +155,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Desde julio de 2001",
+    period: "Inicio documentado: julio de 2001",
     title: "Director de Calidad Comercial",
     company: "Aister SL",
     location: "España",
@@ -197,7 +197,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
   },
 
   {
-    period: "Desde 2016",
+    period: "Inicio documentado: 2016",
     title: "Desarrollador Web Full Stack",
     company: "SAFENESS.INC · Consultoría Independiente",
     location: "Brasil · LATAM · Global",
@@ -216,7 +216,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Desde 2013",
+    period: "Año indicado: 2013",
     title: "Desarrollador de Aplicaciones Móviles (Android · iOS, proyectos personales)",
     company: "SAFENESS.INC",
     location: "Manaus · Brasil · LATAM",
@@ -253,7 +253,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
     ]
   },
   {
-    period: "Desde 1995",
+    period: "Inicio documentado: 1995",
     title: "Desarrollador de Software de Gestión Empresarial",
     company: "SAFENESS.INC · Consultoría Independiente",
     location: "Venezuela · Brasil · LATAM & Global",
@@ -278,7 +278,7 @@ export const CAREER_EXPERIENCE: CareerRole[] = [
 export const ACADEMIC_EDUCATION: EducationItem[] = [
   {
     period: "1995 - 1999",
-    title: "Ingeniería de Producción y Calidad",
+    title: "Ingeniería de Producción",
     institution: "Universidad Simón Bolívar",
     description: "Formación universitaria concluida en Ingeniería de Producción, con enfoque en investigación operativa, gestión de la calidad, optimización de sistemas productivos y costos."
   },
