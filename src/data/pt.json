@@ -1,44 +1,88 @@
 {
   "profile": {
-    "name": "Robert Terán",
-    "coachTitle": "Engenheiro, Economista e Especialista em Sistemas de Gestão Integrada",
-    "bio": "Especialista em Sistemas de Gestão ISO com mais de 30 anos de experiência em auditoria e consultoria estratégica. Auditor Líder certificado pela IBM 2025 e Coach Executivo, complementa seu perfil técnico com estudos em Psicopedagogia, Bem-estar Laboral e Inteligência Emocional Organizacional.",
-    "quote": "Integro a precisão técnica da engenharia com a análise econômica estratégica e os sistemas de gestão integrada. Otimizamos processos, coesionamos equipes e agilizamos decisões críticas para sua rentabilidade.",
-    "experienceYears": "30",
+    "name": "DEUWY Robert Terán Medina",
+    "coachTitle": "Engenheiro de Produção | Sistemas de Gestão, Qualidade e Melhoria Contínua",
+    "bio": "Profissional de Engenharia de Produção com aproximadamente 30 anos de experiência internacional em ambientes industriais e de serviços. Trajetória em qualidade, produção, compras, gestão comercial, auditorias e desenvolvimento de soluções digitais. Experiência documentada na General Motors, Aister SL, Aproinca Group, Rototech e outras organizações.",
+    "quote": "Integro gestão da qualidade, melhoria contínua e soluções digitais para fortalecer operações e apoiar decisões baseadas em evidências.",
+    "experienceYears": "≈30",
     "linkedin": "https://www.linkedin.com/in/robertteran/",
-    "email": "robert@coach-iso.eu"
+    "email": "deuwyrobert@gmail.com"
   },
   "about": {
     "badge": "Perfil Profissional",
     "badges": [
-      { "label": "ISO Gestão da Qualidade", "icon": "ShieldCheck" },
-      { "label": "Estruturas Empresariais", "icon": "Network" },
-      { "label": "Mapeamento de Processos", "icon": "Workflow" },
-      { "label": "Análise Crítica", "icon": "Brain" },
-      { "label": "Análise de Gestão", "icon": "BarChart3" },
-      { "label": "Análise de Risco", "icon": "ShieldAlert" },
-      { "label": "Análise de Mercado", "icon": "LineChart" },
-      { "label": "Empreendedorismo & Startup", "icon": "Rocket" },
-      { "label": "IBM 2025 Coach", "icon": "Award" },
-      { "label": "Auditor Líder", "icon": "ClipboardCheck" }
+      {
+        "label": "Gestão da qualidade ISO",
+        "icon": "ShieldCheck"
+      },
+      {
+        "label": "Gestão empresarial",
+        "icon": "Network"
+      },
+      {
+        "label": "Mapeamento de processos",
+        "icon": "Workflow"
+      },
+      {
+        "label": "Análise de causas",
+        "icon": "Brain"
+      },
+      {
+        "label": "Indicadores de gestão",
+        "icon": "BarChart3"
+      },
+      {
+        "label": "Gestão de riscos",
+        "icon": "ShieldAlert"
+      },
+      {
+        "label": "Gestão comercial e fornecedores",
+        "icon": "LineChart"
+      },
+      {
+        "label": "Lean Manufacturing e melhoria contínua",
+        "icon": "Rocket"
+      },
+      {
+        "label": "Desenvolvimento digital e automação",
+        "icon": "Award"
+      },
+      {
+        "label": "Auditorias internas e ações corretivas",
+        "icon": "ClipboardCheck"
+      }
     ],
     "career": [
       {
-        "area": "Auditoria & Qualidade",
-        "description": "Coordenador de Qualidade e Processos na Rototech, liderando a implementação de melhoria contínua com Lean Manufacturing e Six Sigma.",
-        "roles": ["Auditor Líder IRCA", "Coordenador de Qualidade", "Gestor de Processos"]
+        "area": "Qualidade e sistemas de gestão",
+        "description": "Coordenador de Qualidade e Processos na Rototech, com experiência em auditorias, controle de não conformidades e melhoria contínua.",
+        "roles": [
+          "Coordenador de Qualidade e Processos",
+          "Auditorias internas",
+          "Ações corretivas"
+        ]
       },
       {
-        "area": "Gestão Estratégica",
-        "description": "Gerente de Qualidade e Produção na D'classe Papeis, implementando sistemas automatizados de controle e metodologias Lean.",
-        "roles": ["Gerente de Qualidade", "Gestor de Produção", "Líder de Equipes"]
+        "area": "Produção e eficiência",
+        "description": "Gerente de Qualidade e Produção na D'Classe Papéis, com implementação de controle automatizado e práticas Lean.",
+        "roles": [
+          "Gerente de Qualidade e Produção",
+          "Lean Manufacturing",
+          "Controle da qualidade"
+        ]
       },
       {
-        "area": "Cadeia de Suprimentos",
-        "description": "Analista de Compras Sênior na General Motors, gerenciando a aquisição de insumos críticos e desenvolvimento de fornecedores.",
-        "roles": ["Analista de Compras", "Gestão de Fornecedores", "Negociação Estratégica"]
+        "area": "Compras e cadeia de suprimentos",
+        "description": "Analista de Compras Sênior na General Motors, com gestão de insumos críticos, fornecedores e abastecimento JIT.",
+        "roles": [
+          "Analista de Compras Sênior",
+          "Gestão de fornecedores",
+          "Negociação estratégica"
+        ]
       }
-    ]
+    ],
+    "title": "Experiência em qualidade, processos e tecnologia",
+    "description": "Profissional de Engenharia de Produção com aproximadamente 30 anos de experiência internacional em ambientes industriais e de serviços. Trajetória em qualidade, produção, compras, gestão comercial, auditorias e desenvolvimento de soluções digitais. Experiência documentada na General Motors, Aister SL, Aproinca Group, Rototech e outras organizações."
   },
   "expertise": {
     "areas": [
