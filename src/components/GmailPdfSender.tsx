@@ -5,6 +5,25 @@ import { Mail, Paperclip, ShieldCheck, Loader2, Send, Unplug } from 'lucide-reac
 type GmailStatus = { connected: boolean; email: string | null };
 type SendResult = { email: string; status: 'sent' | 'failed'; message?: string };
 
+const VERIFIED_COMPANIES = [
+  { name: 'Datwyler do Brasil', email: 'comercial.sbr@datwyler.com' },
+  { name: 'Digibor Borrachas Técnicas', email: 'digibor@sinos.net' },
+  { name: 'E S C Borrachas', email: 'comercial@escborrachas.com.br' },
+  { name: 'Ingabor Borrachas', email: 'ingabor@ingabor.com.br' },
+  { name: 'Borrachas Crepesul', email: 'crepesul@crepesul.com.br' },
+  { name: 'Borrachas M&P', email: 'comercial@borrachasmep.com.br' },
+  { name: 'Borrachas Pinheiro', email: 'vendas@borrachaspinheiro.com.br' },
+  { name: 'Mercobor', email: 'mercobor@mercobor.com.br' },
+  { name: 'Moreflex Borrachas', email: 'moreflex@moreflex.com' },
+  { name: 'NG Compostos e Artefatos', email: 'contato@ngltda.com.br' },
+  { name: 'Pren Flex', email: 'prenflex@prenflex.com.br' },
+  { name: 'RD Flex', email: 'rdflex@rdflexacoplamentos.com' },
+  { name: 'Renovadora Hoff', email: 'contato@hoff.com.br' },
+  { name: 'Unique Rubber / Tipler', email: 'borrachas@tipler.com.br' },
+  { name: 'BINSIT Componentes Automotivos', email: 'ferandin@binsit.com.br' },
+  { name: 'Borrachas BMD', email: 'contato@borrachasbmd.com.br' },
+];
+
 async function apiRequest(path: string, init: RequestInit = {}) {
   const user = auth.currentUser;
   if (!user) throw new Error('La sesión ha caducado. Vuelve a iniciar sesión.');
@@ -35,8 +54,8 @@ export default function GmailPdfSender() {
   const [loading, setLoading] = useState(true);
   const [connecting, setConnecting] = useState(false);
   const [sending, setSending] = useState(false);
-  const [recipients, setRecipients] = useState('');
-  const [subject, setSubject] = useState('Candidatura profesional – Calidad, Procesos y Gestión Industrial');
+  const [recipients, setRecipients] = useState(VERIFIED_COMPANIES.map(company => company.email).join('\\n'));
+  const [subject, setSubject] = useState('Apresentação profissional – Qualidade, Processos e Gestão Industrial');
   const [body, setBody] = useState('Estimado equipo de selección:\n\nMe permito presentar mi candidatura para oportunidades profesionales en su organización. Cuento con experiencia en gestión de calidad, procesos, producción y cadena de suministro, así como en sistemas de gestión y mejora continua.\n\nAdjunto mi currículo para su consideración. Quedo a disposición para ampliar cualquier información y conversar sobre cómo puedo contribuir a sus objetivos.\n\nAtentamente,\nDeuwy Robert Terán Medina');
   const [pdf, setPdf] = useState<File | null>(null);
   const [results, setResults] = useState<SendResult[]>([]);
@@ -123,24 +142,24 @@ export default function GmailPdfSender() {
 
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-4">
         <div>
-          <h3 className="font-semibold">Enviar currículo en PDF</h3>
-          <p className="mt-1 text-sm text-gray-400">Cada empresa recibirá un correo individual. No se mostrarán las demás direcciones.</p>
+          <h3 className="font-semibold">Enviar currículo em PDF</h3>
+          <p className="mt-1 text-sm text-gray-400">Cada empresa receberá um e-mail individual. Os demais destinatários não serão expostos.</p>
         </div>
         <label className="block space-y-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Destinatarios (uno por línea o separados por coma)</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Destinatários (um por linha ou separados por vírgula)</span>
           <textarea value={recipients} onChange={event => setRecipients(event.target.value)} rows={5} placeholder="seleccion@empresa.com.br&#10;rh@otraempresa.com.br" className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-sm outline-none focus:border-blue-400" />
-          <span className="text-xs text-gray-500">{recipientList.length} destinatario(s), máximo 20 por lote.</span>
+          <span className="text-xs text-gray-500">{recipientList.length} destinatário(s), máximo 20 por lote. A lista inicial contém 16 contactos publicados em diretório setorial ou página oficial.</span>\n          <div className="flex flex-wrap gap-2">{VERIFIED_COMPANIES.filter(company => recipientList.includes(company.email)).map(company => <span key={company.email} className="rounded-lg bg-white/5 px-2 py-1 text-[11px] text-gray-300">{company.name}</span>)}</div>
         </label>
         <label className="block space-y-1.5">
           <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Asunto</span>
           <input value={subject} onChange={event => setSubject(event.target.value)} maxLength={180} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-sm outline-none focus:border-blue-400" />
         </label>
         <label className="block space-y-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Presentación</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Mensagem de apresentação</span>
           <textarea value={body} onChange={event => setBody(event.target.value)} rows={9} maxLength={8000} className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-sm outline-none focus:border-blue-400" />
         </label>
         <label className="block space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Currículo PDF adjunto</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-gray-400">Currículo em PDF</span>
           <span className="flex items-center gap-3 rounded-xl border border-dashed border-white/20 bg-black/20 p-4 text-sm text-gray-300">
             <Paperclip className="w-5 h-5 text-blue-300" />
             <input type="file" accept="application/pdf,.pdf" onChange={event => setPdf(event.target.files?.[0] || null)} className="min-w-0 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-white" />
