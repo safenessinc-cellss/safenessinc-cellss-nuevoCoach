@@ -32,6 +32,7 @@ import CurriculumEditor from './CurriculumEditor';
 import AIDemandAnalyticsDashboard from './AIDemandAnalyticsDashboard';
 import CertificateAIImporter from './CertificateAIImporter';
 import AdminAssistantChat from './AdminAssistantChat';
+import GmailPdfSender from './GmailPdfSender';
 
 // Operation Types for Audit and Errors
 enum OperationType {
@@ -87,7 +88,7 @@ function AdminPanel() {
   const { profile } = useProfileSettings();
   
   // Active Tab State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'ai_demand' | 'ai_curriculum' | 'ai_assistant' | 'courses' | 'books' | 'visits' | 'tutorials' | 'users' | 'registry' | 'profile' | 'curriculum' | 'theme'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'ai_demand' | 'ai_curriculum' | 'ai_assistant' | 'courses' | 'books' | 'visits' | 'tutorials' | 'users' | 'registry' | 'profile' | 'curriculum' | 'theme' | 'gmail'>('dashboard');
 
   // Domain Collections States
   const [courses, setCourses] = useState<Course[]>([]);
@@ -876,6 +877,7 @@ function AdminPanel() {
             { id: 'ai_demand', name: t('admin.nav.aiDemand'), icon: Bot },
             { id: 'ai_curriculum', name: t('admin.nav.aiCurriculum'), icon: Sparkles },
             { id: 'ai_assistant', name: t('admin.nav.aiAssistant'), icon: Bot },
+            ...(currentUser?.isSuperAdmin ? [{ id: 'gmail', name: 'Correo Gmail', icon: Mail }] : []),
             { id: 'courses', name: t('admin.nav.courses'), icon: GraduationCap },
             { id: 'books', name: t('admin.nav.books'), icon: BookOpen },
             { id: 'visits', name: t('admin.nav.visits'), icon: MapPin },
@@ -965,6 +967,7 @@ function AdminPanel() {
               {activeTab === 'ai_demand' && t('admin.title.aiDemand')}
               {activeTab === 'ai_curriculum' && t('admin.title.aiCurriculum')}
               {activeTab === 'ai_assistant' && t('admin.title.aiAssistant')}
+              {activeTab === 'gmail' && 'Envío de currículo por Gmail'}
               {activeTab === 'courses' && t('admin.title.courses')}
               {activeTab === 'books' && t('admin.title.books')}
               {activeTab === 'visits' && t('admin.title.visits')}
@@ -980,6 +983,7 @@ function AdminPanel() {
               {activeTab === 'ai_demand' && t('admin.description.aiDemand')}
               {activeTab === 'ai_curriculum' && t('admin.description.aiCurriculum')}
               {activeTab === 'ai_assistant' && t('admin.description.aiAssistant')}
+              {activeTab === 'gmail' && 'Conecta Gmail y envía tu currículo PDF a contactos profesionales.'}
               {activeTab === 'courses' && t('admin.description.courses')}
               {activeTab === 'books' && t('admin.description.books')}
               {activeTab === 'visits' && t('admin.description.visits')}
@@ -1037,6 +1041,7 @@ function AdminPanel() {
           >
             
             {activeTab === 'ai_assistant' && <AdminAssistantChat />}
+            {activeTab === 'gmail' && currentUser?.isSuperAdmin && <GmailPdfSender />}
 
             {/* =======================================================
                 T1: DASHBOARD GENERAL
