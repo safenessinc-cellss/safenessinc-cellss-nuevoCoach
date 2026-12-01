@@ -81,8 +81,15 @@ function makeMimeMessage(to: string, subject: string, body: string, filename: st
 
 export function registerGmailRoutes(app: Express, options: GmailRouteOptions, requireStaff: (req: StaffRequest, res: Response, next: NextFunction) => void) {
   const { db } = options;
+  const requireGmailOwner = (req: StaffRequest, res: Response, next: NextFunction) => {
+    if (req.authEmail !== 'safeness.c.a@gmail.com') {
+      res.status(403).json({ error: 'Solo el superadministrador puede conectar o utilizar el Gmail de envíos.' });
+      return;
+    }
+    next();
+  };
 
-  app.post('/api/gmail/connect', requireStaff, async (req: StaffRequest, res: Response) => {
+  app.post('/api/gmail/connect', requireStaff, requireGmailOwner, async (req: StaffRequest, res: Response) => {
     try {
       const state = randomBytes(32).toString('base64url');
       await db.collection('gmail_oauth_states').doc(state).set({
@@ -149,18 +156,18 @@ export function registerGmailRoutes(app: Express, options: GmailRouteOptions, re
     }
   });
 
-  app.get('/api/gmail/status', requireStaff, async (req: StaffRequest, res: Response) => {
+  app.get('/api/gmail/status', requireStaff, requireGmailOwner, async (req: StaffRequest, res: Response) => {
     const snap = await db.collection('gmail_connections').doc(req.authUid!).get();
     const data = snap.data();
     res.json({ connected: Boolean(data?.encryptedRefreshToken), email: data?.email || null });
   });
 
-  app.post('/api/gmail/disconnect', requireStaff, async (req: StaffRequest, res: Response) => {
+  app.post('/api/gmail/disconnect', requireStaff, requireGmailOwner, async (req: StaffRequest, res: Response) => {
     await db.collection('gmail_connections').doc(req.authUid!).delete();
     res.json({ disconnected: true });
   });
 
-  app.post('/api/gmail/send', requireStaff, async (req: StaffRequest, res: Response) => {
+  app.post('/api/gmail/send', requireStaff, requireGmailOwner, async (req: StaffRequest, res: Response) => {
     const to = typeof req.body?.to === 'string' ? req.body.to.trim() : '';
     const subject = typeof req.body?.subject === 'string' ? safeHeader(req.body.subject).slice(0, 180) : '';
     const body = typeof req.body?.body === 'string' ? req.body.body.trim() : '';
