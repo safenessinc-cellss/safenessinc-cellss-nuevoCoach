@@ -3,6 +3,7 @@ import cors from 'cors';
 import express, { NextFunction, Request, Response } from 'express';
 import type { Auth } from 'firebase-admin/auth';
 import { FieldValue, type Firestore } from 'firebase-admin/firestore';
+import { registerGmailRoutes } from './gmailRoutes';
 
 type AuthedRequest = Request & { authUid?: string; authEmail?: string };
 
@@ -10,9 +11,13 @@ export interface HttpAppOptions {
   db: Firestore;
   auth: Auth;
   getGeminiApiKey: () => string;
+  gmailClientId: () => string;
+  gmailClientSecret: () => string;
+  gmailEncryptionKey: () => string;
+  gmailRedirectUri: () => string;
 }
 
-export function createHttpApp({ db, auth, getGeminiApiKey }: HttpAppOptions) {
+export function createHttpApp({ db, auth, getGeminiApiKey, gmailClientId, gmailClientSecret, gmailEncryptionKey, gmailRedirectUri }: HttpAppOptions) {
 const app = express();
 app.use(cors({ origin: true, methods: ['POST', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'] }));
 app.use(express.json({ limit: '4mb' }));
@@ -47,6 +52,14 @@ async function requireStaff(req: AuthedRequest, res: Response, next: NextFunctio
     res.status(401).json({ error: 'La sesión no es válida o ha caducado.' });
   }
 }
+
+registerGmailRoutes(app, {
+  db, auth,
+  clientId: () => gmailClientId(),
+  clientSecret: () => gmailClientSecret(),
+  encryptionKey: () => gmailEncryptionKey(),
+  redirectUri: () => gmailRedirectUri(),
+}, requireStaff);
 
 const chatRequests = new Map<string, { count: number; resetAt: number }>();
 app.post(['/chat', '/api/chat'], async (req: Request, res: Response) => {
