@@ -109,6 +109,11 @@ service cloud.firestore {
       allow write: if (id == 'profile' && isSuperAdmin()) || (id != 'profile' && isEditor());
     }
 
+    // Gmail OAuth state, encrypted refresh tokens and send audit are server-only.
+    match /gmail_oauth_states/{id} { allow read, write: if false; }
+    match /gmail_connections/{id} { allow read, write: if false; }
+    match /gmail_send_audit/{id} { allow read, write: if false; }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
