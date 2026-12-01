@@ -9,6 +9,10 @@ import { createHttpApp } from './httpApp';
 initializeApp();
 const db = getFirestore();
 const geminiApiKey = defineSecret('GEMINI_API_KEY');
+const gmailClientId = defineSecret('GMAIL_CLIENT_ID');
+const gmailClientSecret = defineSecret('GMAIL_CLIENT_SECRET');
+const gmailTokenEncryptionKey = defineSecret('GMAIL_TOKEN_ENCRYPTION_KEY');
+const gmailRedirectUri = defineSecret('GMAIL_REDIRECT_URI');
 
 function escapeHtml(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -50,6 +54,12 @@ export const notifyNewConsultation = onDocumentCreated(
 
 
 export const api = onRequest(
-  { region: 'us-central1', secrets: [geminiApiKey], maxInstances: 10, timeoutSeconds: 60 },
-  createHttpApp({ db, auth: getAuth(), getGeminiApiKey: () => geminiApiKey.value() }),
+  { region: 'us-central1', secrets: [geminiApiKey, gmailClientId, gmailClientSecret, gmailTokenEncryptionKey, gmailRedirectUri], maxInstances: 10, timeoutSeconds: 60 },
+  createHttpApp({
+    db, auth: getAuth(), getGeminiApiKey: () => geminiApiKey.value(),
+    gmailClientId: () => gmailClientId.value(),
+    gmailClientSecret: () => gmailClientSecret.value(),
+    gmailEncryptionKey: () => gmailTokenEncryptionKey.value(),
+    gmailRedirectUri: () => gmailRedirectUri.value(),
+  }),
 );
