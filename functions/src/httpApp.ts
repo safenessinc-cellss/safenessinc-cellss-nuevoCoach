@@ -19,8 +19,8 @@ export interface HttpAppOptions {
 
 export function createHttpApp({ db, auth, getGeminiApiKey, gmailClientId, gmailClientSecret, gmailEncryptionKey, gmailRedirectUri }: HttpAppOptions) {
 const app = express();
-app.use(cors({ origin: true, methods: ['POST', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'] }));
-app.use(express.json({ limit: '4mb' }));
+app.use(cors({ origin: true, methods: ['GET', 'POST', 'OPTIONS'], allowedHeaders: ['Content-Type', 'Authorization'] }));
+app.use(express.json({ limit: '18mb' }));
 
 const CHAT_SYSTEM_PROMPT = `Eres el asistente virtual de Robert Terán, ingeniero, economista y especialista en sistemas de gestión integral. Responde en el idioma del usuario, de forma profesional, clara y prudente. Ayuda con servicios de auditoría ISO, calidad, optimización de procesos, coaching y agendamiento. Para agendar, indica que la persona puede visitar /agendar. No inventes certificaciones, precios, disponibilidad ni resultados que no estén en el contexto.`;
 
