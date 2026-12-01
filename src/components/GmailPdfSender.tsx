@@ -56,7 +56,7 @@ export default function GmailPdfSender() {
   const [sending, setSending] = useState(false);
   const [recipients, setRecipients] = useState(VERIFIED_COMPANIES.map(company => company.email).join('\\n'));
   const [subject, setSubject] = useState('Apresentação profissional – Qualidade, Processos e Gestão Industrial');
-  const [body, setBody] = useState('Estimado equipo de selección:\n\nMe permito presentar mi candidatura para oportunidades profesionales en su organización. Cuento con experiencia en gestión de calidad, procesos, producción y cadena de suministro, así como en sistemas de gestión y mejora continua.\n\nAdjunto mi currículo para su consideración. Quedo a disposición para ampliar cualquier información y conversar sobre cómo puedo contribuir a sus objetivos.\n\nAtentamente,\nDeuwy Robert Terán Medina');
+  const [body, setBody] = useState('Prezada equipe de recrutamento,\\n\\nApresento meu perfil profissional para consideração em oportunidades compatíveis com minha experiência. Atuo nas áreas de gestão da qualidade, processos, produção e cadeia de suprimentos, com experiência em sistemas de gestão, auditorias e melhoria contínua.\\n\\nEncaminho meu currículo em PDF para avaliação. Fico à disposição para fornecer informações adicionais e conversar sobre possíveis contribuições à equipe e aos objetivos da empresa.\\n\\nAtenciosamente,\\nDeuwy Robert Terán Medina');
   const [pdf, setPdf] = useState<File | null>(null);
   const [results, setResults] = useState<SendResult[]>([]);
   const [notice, setNotice] = useState('');
